@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BrandIcon from "../components/BrandIcon.astro";
 import FeedList from "../components/FeedList.astro";
+import WorkIcon from "../components/WorkIcon.astro";
 import { fetchArticles, profileUrl } from "../lib/articles";
 
 // PC でスクロールせずに収まるよう、各列は最大 3 件にする
@@ -64,12 +65,15 @@ const gridCols = { 0: "", 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-
                       href={`/works/${work.id}/`}
                       class="group flex gap-4 rounded-xl border border-slate-200 p-4 transition hover:-translate-y-0.5 hover:border-sky-500 hover:shadow-md dark:border-slate-800"
                     >
-                      {work.data.cover && (
-                        <Image src={work.data.cover} alt="" width={96} height={96} class="size-12 shrink-0 rounded-lg object-cover" />
+                      {work.data.cover ? (
+                        <Image src={work.data.cover} alt="" width={96} height={96} class="size-12 shrink-0 rounded-xl object-cover" />
+                      ) : (
+                        <WorkIcon icon={work.data.icon} color={work.data.color} class="size-12" />
                       )}
                       <div class="min-w-0">
                         <p class="font-semibold group-hover:text-sky-600 dark:group-hover:text-sky-400">{work.data.title}</p>
                         <p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{work.data.summary}</p>
+                        {work.data.url && <p class="mt-1 truncate text-xs text-slate-500">{new URL(work.data.url).host}</p>}
                       </div>
                     </a>
                   </li>

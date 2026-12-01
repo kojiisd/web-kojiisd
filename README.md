@@ -23,7 +23,9 @@ summary: 1行の説明
 date: 2025-04-01
 tags: [AWS]
 url: https://some-tool.kojiisd.jp/          # 任意: 詳細ページに「サイトを開く」ボタンを出す
-cover: ./images/some-tool.png              # 任意: タイルの画像
+cover: ./images/some-tool.png              # 任意: 画像（なければ icon を表示）
+icon: wrench                               # 任意: Lucide のアイコン名（https://lucide.dev/icons/）
+color: sky                                 # 任意: sky / violet / emerald / amber / rose
 ---
 ```
 

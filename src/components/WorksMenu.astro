@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import WorkIcon from "./WorkIcon.astro";
 
 const works = (await getCollection("works", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
@@ -16,9 +17,12 @@ const works = (await getCollection("works", ({ data }) => !data.draft)).sort(
       <ul class="absolute right-0 z-10 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-lg dark:border-slate-800 dark:bg-slate-900">
         {works.map((work) => (
           <li>
-            <a href={`/works/${work.id}/`} class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">
-              <span class="block text-sm font-semibold">{work.data.title}</span>
-              <span class="block truncate text-xs text-slate-500">{work.data.summary}</span>
+            <a href={`/works/${work.id}/`} class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">
+              <WorkIcon icon={work.data.icon} color={work.data.color} class="size-8 rounded-lg" />
+              <span class="min-w-0">
+                <span class="block text-sm font-semibold">{work.data.title}</span>
+                <span class="block truncate text-xs text-slate-500">{work.data.summary}</span>
+              </span>
             </a>
           </li>
         ))}

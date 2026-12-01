@@ -43,6 +43,9 @@ const works = defineCollection({
       url: z.url().optional(),
       // タイルに表示する画像（Markdown ファイルからの相対パス）
       cover: image().optional(),
+      // 画像がないときに出すアイコン（Lucide のアイコン名。https://lucide.dev/icons/）と色
+      icon: z.string().default("box"),
+      color: z.enum(["sky", "violet", "emerald", "amber", "rose"]).default("sky"),
       draft: z.boolean().default(false),
     }),
 });
