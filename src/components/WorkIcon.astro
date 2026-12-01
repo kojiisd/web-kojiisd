@@ -1,0 +1,31 @@
+---
+import * as icons from "lucide-static";
+
+export type WorkColor = "sky" | "violet" | "emerald" | "amber" | "rose";
+
+interface Props {
+  /** Lucide のアイコン名（例: book-open, gamepad-2） */
+  icon: string;
+  color: WorkColor;
+  class?: string;
+}
+
+const { icon, color, class: className } = Astro.props;
+const key = icon.replace(/(^|-)([a-z0-9])/g, (_, __, char: string) => char.toUpperCase());
+const svg = (icons as unknown as Record<string, string | undefined>)[key];
+if (!svg) throw new Error(`Lucide のアイコン "${icon}" が見つかりません（https://lucide.dev/icons/ で名前を確認してください）`);
+
+// Tailwind が検出できるよう、クラス名は省略せずに書く
+const colors: Record<WorkColor, string> = {
+  sky: "bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300",
+  violet: "bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300",
+  emerald: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300",
+  amber: "bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300",
+  rose: "bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300",
+};
+const inner = svg.replace(/\swidth="24"\s+height="24"/, ' width="100%" height="100%"');
+---
+
+<span class:list={["flex shrink-0 items-center justify-center rounded-xl", colors[color], className]} aria-hidden="true">
+  <span class="size-1/2" set:html={inner} />
+</span>
